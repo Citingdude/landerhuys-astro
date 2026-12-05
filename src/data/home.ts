@@ -1,7 +1,7 @@
 import breakfast from '../assets/1284.jpg'
 import butter from '../assets/24835242_xxl.jpg'
+import gift from '../assets/cadeaubon.png'
 import shellfish from '../assets/fresh-quahogs-chatham-cape-cod.jpg'
-import gift from '../assets/Homemade cadeaubonnen.jpg'
 import herbs from '../assets/Lander_kopbanner reserveren 2.jpg'
 import garden from '../assets/landerhuys-garden.jpg'
 import breakfastFish from '../assets/Landerhuys_ontbijt_visdag.jpg'
