@@ -24,8 +24,8 @@ export const links = {
   gift: '/menu',
   jobs: '/vacatures',
   giftShop: 'https://giftcards.easybooker.be/783',
-  menu: '/onewebmedia/Lander_najaar%2026%20site%20menu.pdf',
-  wine: '/onewebmedia/Lander_najaar%2026%20site%20wijn.pdf',
+  menu: '/onewebmedia/kaart-landerhuys.pdf',
+  wine: '/onewebmedia/kaart-landerhuys.pdf',
 }
 export const navigation: Destination[] = [
   { label: 'Home', href: '/' },
