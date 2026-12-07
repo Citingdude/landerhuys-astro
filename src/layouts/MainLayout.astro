@@ -1,28 +1,40 @@
 ---
 import '../styles/global.css'
 import { business, copy, links } from '../data/home'
+import { indexable as siteIndexable } from '../data/seo'
 interface Props {
   title?: string
   description?: string
+  noindex?: boolean
 }
-const { title = 'Het Landerhuys | Grand café in Stal-Koersel', description = copy.reservation } = Astro.props
-const indexable = import.meta.env.PROD && import.meta.env.PUBLIC_INDEXABLE === 'true'
+const {
+  title = 'Het Landerhuys | Grand café in Stal-Koersel',
+  description = copy.siteDescription,
+  noindex = false,
+} = Astro.props
+const indexable = siteIndexable && !noindex
 const site = Astro.site ?? new URL('https://landerhuys.be')
-const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/'
+const pathname = Astro.url.pathname.replace(/(\.html|\/)+$/, '').replace(/\/index$/, '') || '/'
 const canonical = new URL(pathname, site).href
+const socialImage = new URL('/images/social.jpg', site).href
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
   name: business.name,
   '@id': new URL('/#restaurant', site).href,
   url: site.href,
+  description: copy.siteDescription,
+  image: socialImage,
+  logo: new URL('/images/landerhuys-logo.webp', site).href,
   telephone: business.telephone,
+  email: business.email,
   vatID: business.vat,
   address: {
     '@type': 'PostalAddress',
     streetAddress: business.street,
     postalCode: '3582',
     addressLocality: 'Stal - Koersel',
+    addressRegion: 'Limburg',
     addressCountry: 'BE',
   },
   hasMenu: new URL(links.menu, site).href,
@@ -67,16 +79,23 @@ const structuredData = {
     <meta name="description" content={description} />
     <meta name="robots" content={indexable ? 'index, follow' : 'noindex, nofollow'} />
     <meta name="google-site-verification" content="yAXBSolUzOo-2BXcj2QOzQRZv8xuYk-OMIvEtzED2Ws" />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
     <meta property="og:locale" content="nl_BE" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="https://landerhuys.be/images/social.jpg" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="1075" />
     <meta property="og:image:alt" content="Het Landerhuys met de veranda, het terras en de bloeiende tuin" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body><slot /></body>

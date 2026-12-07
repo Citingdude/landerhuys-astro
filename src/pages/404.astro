@@ -1,0 +1,26 @@
+---
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import PageHero from '../components/PageHero.astro'
+import Arrow from '../components/Arrow.astro'
+import MainLayout from '../layouts/MainLayout.astro'
+import { links } from '../data/home'
+---
+
+<MainLayout
+  title="Pagina niet gevonden | Het Landerhuys"
+  description="Deze pagina bestaat niet (meer). Ga naar de homepage van Het Landerhuys of reserveer een tafel."
+  noindex
+>
+  <Header />
+  <main id="inhoud">
+    <PageHero title="Pagina niet gevonden" intro="Deze pagina bestaat niet (meer) of is verplaatst.">
+      <div class="jobs-contact">
+        <a class="button" href="/">Naar de homepage<Arrow /></a><a class="text-link" href={links.reservation}
+          >Een tafel reserveren<Arrow /></a
+        >
+      </div>
+    </PageHero>
+  </main>
+  <Footer />
+</MainLayout>

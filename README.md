@@ -98,13 +98,16 @@ The gift-voucher page links to the restaurant's hosted Easybooker shop at `https
 
 ## Configuration
 
-| Variable           | Default | Description                                                                                              |
-| ------------------ | ------- | -------------------------------------------------------------------------------------------------------- |
-| `PUBLIC_INDEXABLE` | `false` | Set to `true` to allow search indexing in production builds. Development remains excluded from indexing. |
+| Variable            | Default | Description                                                                                                        |
+| ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
+| `PUBLIC_INDEXABLE`  | `true`  | Set to `false` to keep a production build out of search engines (staging, previews). Development is never indexed. |
+| `PRODUCTION_BRANCH` | `main`  | On Cloudflare builds, other branches are excluded from indexing unless `PUBLIC_INDEXABLE` is set explicitly.       |
 
-Environment variables are applied at build time. Run a new build after changing them. Keep indexing disabled for staging and preview environments.
+Environment variables are applied at build time. Run a new build after changing them.
 
-Each page has its own title, description, and canonical URL. `/sitemap.xml` lists the site pages. `/robots.txt` follows `PUBLIC_INDEXABLE`, blocking crawlers by default and advertising the sitemap for indexable production builds.
+Each page has its own title, description, canonical URL, Open Graph tags, and `Restaurant` structured data. `/sitemap.xml` lists the site pages and `/robots.txt` advertises it for indexable builds; non-indexable builds block all crawlers and add `noindex` to every page. Unknown URLs get a `noindex` 404 page.
+
+Pages are built as `contact.html` (`build.format: 'file'`, `trailingSlash: 'never'`), so they are served at `/contact` without a redirect, matching the canonical URLs, sitemap, and internal links.
 
 The production site URL is configured in `astro.config.mjs`. Canonical URLs and social metadata are defined in `src/layouts/MainLayout.astro`; keep these aligned with the deployment domain.
 
@@ -118,6 +121,6 @@ pnpm build
 pnpm preview
 ```
 
-For the public production site, set `PUBLIC_INDEXABLE=true` in the build environment before running `pnpm build`.
+For a staging or preview site, set `PUBLIC_INDEXABLE=false` in the build environment before running `pnpm build`.
 
 Deploy the contents of `dist/` to a static hosting provider. The build includes HTML, CSS, JavaScript, optimized images, fonts, and other public assets.

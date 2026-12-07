@@ -35,6 +35,7 @@ export const navigation: Destination[] = [
   { label: 'Vacatures', href: links.jobs },
 ]
 export const copy = {
+  siteDescription: 'Het Landerhuys is een grand café met restaurant, orangerie en terras in Stal-Koersel. Seizoensgerechten, wijnen, ontbijtbuffet op zondag. Reserveer online.',
   introHeading: 'Ons restaurant',
   intro: [
     'Onze gerechten zijn een weerspiegeling van de ingrediënten en de verhalen die deze creaties vertellen. Wij nodigen u uit om deze culinaire reis met ons te delen.',
