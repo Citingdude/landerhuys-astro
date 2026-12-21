@@ -4,25 +4,33 @@
 ---
 
 <div
-  class="cookie-banner"
+  class="fixed inset-x-3 bottom-3 z-60 mx-auto flex max-w-[860px] flex-col items-stretch gap-5 border border-line bg-ivory p-5 shadow-[0_18px_50px_#30383c2e] md:inset-x-6 md:bottom-6 md:flex-row md:items-center md:gap-8 md:px-7 md:py-6"
   id="cookie-banner"
   role="dialog"
   aria-labelledby="cookie-banner-title"
   aria-describedby="cookie-banner-text"
   hidden
 >
-  <div class="cookie-banner-copy">
-    <p class="cookie-banner-title" id="cookie-banner-title">Cookies</p>
+  <div class="text-sm leading-[1.7]">
+    <p class="mb-2 font-serif text-[28px] leading-[1.1]" id="cookie-banner-title">Cookies</p>
     <p id="cookie-banner-text">
       Mogen wij analytische cookies (Google Analytics) gebruiken om te meten hoe bezoekers onze website gebruiken?
       Zonder uw toestemming plaatsen we ze niet. U kunt uw keuze altijd wijzigen via "Cookie-instellingen" onderaan elke
-      pagina. <a href="/privacy">Meer info</a>
+      pagina. <a class="underline underline-offset-3" href="/privacy">Meer info</a>
     </p>
-    <p class="cookie-banner-status" data-consent-status hidden></p>
+    <p class="text-muted" data-consent-status hidden></p>
   </div>
-  <div class="cookie-banner-actions">
-    <button type="button" class="button" data-consent="deny">Weigeren</button>
-    <button type="button" class="button" data-consent="accept">Accepteren</button>
+  <div class="flex shrink-0 gap-3">
+    <button
+      type="button"
+      class="button flex-1 cursor-pointer justify-center md:min-w-[132px] md:flex-none"
+      data-consent="deny">Weigeren</button
+    >
+    <button
+      type="button"
+      class="button flex-1 cursor-pointer justify-center md:min-w-[132px] md:flex-none"
+      data-consent="accept">Accepteren</button
+    >
   </div>
 </div>
 

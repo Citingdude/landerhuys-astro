@@ -12,7 +12,7 @@ const updated = '21 december 2026'
   description="Hoe Het Landerhuys omgaat met uw persoonsgegevens en welke cookies onze website gebruikt."
 >
   <PageHero title="Privacy & cookies" intro={`Laatst bijgewerkt op ${updated}.`} />
-  <section class="container legal-content">
+  <section class="page-container legal-content">
     <h2>Wie zijn wij?</h2>
     <p>
       {business.name}, {business.street}, {business.locality}, ondernemingsnummer {business.vat}, is verantwoordelijk
@@ -48,7 +48,7 @@ const updated = '21 december 2026'
           <>
             {' '}
             U kunt uw keuze altijd wijzigen of intrekken:{' '}
-            <button type="button" class="inline-button" data-cookie-settings>
+            <button type="button" data-cookie-settings>
               cookie-instellingen openen
             </button>
             .
@@ -56,7 +56,7 @@ const updated = '21 december 2026'
         )
       }
     </p>
-    <div class="table-scroll">
+    <div class="my-6 overflow-x-auto">
       <table>
         <thead>
           <tr

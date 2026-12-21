@@ -8,25 +8,35 @@ interface Props {
 const { promotion } = Astro.props
 ---
 
-<article class="promotion">
+<article>
   <a
-    class="poster-link"
+    class="block border border-line bg-white p-2.5 transition-[border-color] duration-200 hover:border-rose-deep md:p-5"
     href={promotion.original}
     target="_blank"
     rel="noopener noreferrer"
     aria-label={`${promotion.title} — bekijk op volledig formaat (opent in een nieuw tabblad)`}
   >
-    <Photography src={promotion.image} alt={promotion.alt} sizes="(min-width: 768px) 42vw, 90vw" />
+    <Photography
+      src={promotion.image}
+      alt={promotion.alt}
+      class="h-auto w-full"
+      sizes="(min-width: 768px) 42vw, 90vw"
+    />
   </a>
-  <div class="promotion-caption">
-    <h3>{promotion.title}</h3><a
+  <div class="mt-5.5 flex items-center justify-between gap-6">
+    <h3 class="max-w-[360px] text-[27px] leading-[1.1] md:text-[29px]">{promotion.title}</h3><a
+      class="grid size-11 shrink-0 place-items-center border border-rose-deep"
       href={promotion.original}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${promotion.title} — volledig formaat (opent in een nieuw tabblad)`}><Arrow /></a
     >
   </div>
-  <details class="poster-transcript">
-    <summary>Lees de volledige inhoud</summary><div>{promotion.transcript.map((line) => <p>{line}</p>)}</div>
+  <details class="mt-4.5 text-sm">
+    <summary class="cursor-pointer py-2.5 text-muted">Lees de volledige inhoud</summary><div
+      class="border-l border-line px-5 py-[15px] [&>p+p]:mt-1"
+    >
+      {promotion.transcript.map((line) => <p>{line}</p>)}
+    </div>
   </details>
 </article>

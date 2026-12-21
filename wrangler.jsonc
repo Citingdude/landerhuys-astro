@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker name in the Cloudflare dashboard.
+  "name": "landerhuys",
+  "compatibility_date": "2026-12-21",
+  // Static site: Cloudflare serves the Astro build output directly, without a Worker script.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Required by `wrangler preview`, which Workers Builds runs for non-production branches.
+  // Previews use the top-level settings above; nothing here needs to differ.
+  "previews": {}
+}
