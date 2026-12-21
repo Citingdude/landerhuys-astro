@@ -1,9 +1,16 @@
 ---
 import { copy } from '../data/home'
+interface Props {
+  class?: string
+  /** Body-size lines instead of the compact footer size. */
+  large?: boolean
+}
+const { class: className, large = false } = Astro.props
+const line = ['mt-1.5', large ? 'text-base' : 'text-sm']
 ---
 
-<div class="opening-hours">
-  <h2>{copy.hoursHeading}</h2>
-  {copy.hours.map((line) => <p>{line}</p>)}
-  <p class="kitchen-hours">{copy.kitchen}</p>
+<div class={className}>
+  <h2 class="mb-5.5 text-[32px] tracking-[-0.02em]">{copy.hoursHeading}</h2>
+  {copy.hours.map((hours) => <p class:list={line}>{hours}</p>)}
+  <p class:list={[line, 'mt-5 text-muted']}>{copy.kitchen}</p>
 </div>

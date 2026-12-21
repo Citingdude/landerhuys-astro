@@ -12,16 +12,21 @@ const page = pageCopy.reservation
 
 <PageLayout title={page.title} description={page.description}>
   <PageHero title={page.title} intro={copy.reservation} />
-  <div class="container reservation-page-grid">
+  <div
+    class="page-container grid grid-cols-1 items-start gap-9 pt-10 pb-16 *:min-w-0 md:grid-cols-[0.8fr_1.2fr] md:gap-10 md:pt-18 md:pb-24 lg:gap-20"
+  >
     <BookingWidget />
-    <aside class="visit-panel" aria-labelledby="visit-heading">
-      <h2 id="visit-heading">Het Landerhuys</h2>
-      <address>{business.street}<br />{business.locality}</address>
+    <aside class="md:col-start-1 md:row-start-1" aria-labelledby="visit-heading">
+      <h2 id="visit-heading" class="mb-6 text-[42px]">Het Landerhuys</h2>
+      <address class="not-italic">{business.street}<br />{business.locality}</address>
       <a href={business.directions} class="text-link">Routebeschrijving<Arrow /></a>
-      <OpeningHours />
-      <a href={`mailto:${business.email}`} class="contact-email">{business.email}</a>
-      <div class="visit-photograph">
-        <Photography src={photography.garden} alt="Het terras en de tuin van Het Landerhuys" />
+      <OpeningHours class="mt-8 border-t border-line pt-8" large />
+      <a
+        href={`mailto:${business.email}`}
+        class="mt-6 block w-fit underline decoration-rose-deep underline-offset-5 wrap-anywhere">{business.email}</a
+      >
+      <div class="mt-9 overflow-hidden">
+        <Photography class="scale-101" src={photography.garden} alt="Het terras en de tuin van Het Landerhuys" />
       </div>
     </aside>
   </div>

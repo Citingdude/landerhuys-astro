@@ -4,17 +4,30 @@ import OpeningHours from './OpeningHours.astro'
 import Arrow from './Arrow.astro'
 ---
 
-<footer class="footer" id="praktisch">
-  <div class="container footer-grid">
-    <div class="footer-contact">
-      <a href="/" class="footer-brand" aria-label="Het Landerhuys — home"
-        ><img src="/images/landerhuys-logo.webp" width="800" height="156" alt="Het Landerhuys" /></a
+<footer class="bg-sand pt-12 text-charcoal md:pt-17" id="praktisch">
+  <div
+    class="page-container grid grid-cols-1 gap-9 pb-8 md:grid-cols-2 md:gap-8 md:pb-12 lg:grid-cols-[1fr_1fr_1.15fr] xl:gap-12"
+  >
+    <div>
+      <a href="/" class="block w-fit" aria-label="Het Landerhuys — home"
+        ><img
+          class="mb-7.5 w-60 mix-blend-multiply"
+          src="/images/landerhuys-logo.webp"
+          width="800"
+          height="156"
+          alt="Het Landerhuys"
+        /></a
       >
-      <address><a href={business.directions}>het Landerhuys, Kampweg 65, 3582 Stal - Koersel</a></address>
-      <a class="footer-phone" href={business.phoneHref}>{business.telephone} <Arrow /></a>
+      <address class="max-w-[225px] text-sm leading-[1.9] not-italic">
+        <a href={business.directions}>het Landerhuys, Kampweg 65, 3582 Stal - Koersel</a>
+      </address>
+      <a class="mt-5 inline-flex items-center gap-6 text-base" href={business.phoneHref}
+        >{business.telephone} <Arrow /></a
+      >
     </div>
     <OpeningHours />
     <iframe
+      class="max-h-[260px] w-full border-0 md:col-span-full lg:col-auto lg:max-h-[220px]"
       title="Locatie van Het Landerhuys op Google Maps"
       src="https://maps.google.com/maps?q=Het%20Landerhuys%2C%20Kampweg%2065%2C%203582%20Koersel&z=14&output=embed"
       width="480"
@@ -22,8 +35,12 @@ import Arrow from './Arrow.astro'
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
-  <div class="container payment-note">{copy.payment.map((line) => <p>{line}</p>)}</div>
-  <div class="container footer-bottom">
+  <div class="page-container border-t border-line py-6 [&>p+p]:mt-1">
+    {copy.payment.map((line) => <p class="text-caption leading-[1.7] tracking-[0.08em] text-muted">{line}</p>)}
+  </div>
+  <div
+    class="page-container flex flex-col justify-between gap-1.5 border-t border-line py-5.5 text-caption text-muted md:flex-row md:gap-5"
+  >
     <span>Copyright © {new Date().getFullYear()} | het Landerhuys</span><span>{business.vat}</span>
   </div>
 </footer>

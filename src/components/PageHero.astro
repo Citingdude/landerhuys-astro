@@ -11,17 +11,33 @@ interface Props {
 const { title, intro, image, alt = '', contain = false } = Astro.props
 ---
 
-<section class:list={['container page-hero', { 'page-hero-with-image': image }]} aria-labelledby="page-heading">
-  <div class="page-hero-copy">
+<section
+  class:list={[
+    'page-container border-b border-line py-11 md:py-19',
+    image && 'grid grid-cols-1 items-center gap-9 md:grid-cols-[1.05fr_1fr] md:gap-10 lg:gap-18',
+  ]}
+  aria-labelledby="page-heading"
+>
+  <div>
     <a class="eyebrow" href="/">Het Landerhuys · grand café</a>
-    <h1 id="page-heading">{title}</h1>
-    {intro && <p class="page-intro">{intro}</p>}
+    <h1
+      id="page-heading"
+      class="mt-6 text-[clamp(46px,12vw,68px)] leading-none tracking-[-0.04em] wrap-break-word md:text-[clamp(60px,6.5vw,92px)]"
+    >
+      {title}
+    </h1>
+    {intro && <p class="mt-7 max-w-[700px] text-base text-muted md:text-lg">{intro}</p>}
     <slot />
   </div>
   {
     image && (
-      <div class:list={['page-hero-image', { 'page-hero-image-contain': contain }]}>
-        <Photography src={image} alt={alt} eager />
+      <div class:list={['aspect-4/3 overflow-hidden *:size-full', contain && 'bg-white p-6']}>
+        <Photography
+          src={image}
+          alt={alt}
+          class:list={['size-full', contain ? 'object-contain' : 'scale-101 object-cover']}
+          eager
+        />
       </div>
     )
   }
