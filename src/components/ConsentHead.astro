@@ -1,0 +1,111 @@
+---
+import { consentMaxAgeDays, consentVersion, gtmId } from '../data/analytics'
+---
+
+<!--
+  Google Consent Mode v2, basic mode: every storage type is denied by default and
+  Google Tag Manager is not loaded at all until the visitor accepts analytics cookies.
+  The choice is kept in localStorage (strictly necessary, needs no consent).
+  window.lhConsent is used by the cookie banner and the "Cookie-instellingen" links.
+-->
+<script is:inline define:vars={{ gtmId, consentVersion, consentMaxAgeDays }}>
+  const KEY = 'lh-consent'
+  const MAX_AGE = consentMaxAgeDays * 864e5
+  window.dataLayer = window.dataLayer || []
+  // Consent Mode needs the arguments object itself, not an array of the arguments.
+  window.gtag = function () {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments)
+  }
+  window.gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'denied',
+    personalization_storage: 'denied',
+    security_storage: 'granted',
+  })
+  window.gtag('set', 'ads_data_redaction', true)
+
+  // localStorage throws when storage is blocked; the banner then simply asks again on every page.
+  function storage(action) {
+    try {
+      return action(window.localStorage)
+      // Prettier and ESLint disagree on where catch goes; keep Prettier's layout.
+      // eslint-disable-next-line style/brace-style
+    } catch {
+      return null
+    }
+  }
+
+  function read() {
+    const c = storage((store) => JSON.parse(store.getItem(KEY)))
+    if (c && c.version === consentVersion && Date.now() - Date.parse(c.date) < MAX_AGE) {
+      return c
+    }
+    return null
+  }
+
+  let loaded = false
+  function loadGtm() {
+    if (loaded) {
+      return
+    }
+    loaded = true
+    const start = { event: 'gtm.js' }
+    start['gtm.start'] = Date.now()
+    window.dataLayer.push(start)
+    const s = document.createElement('script')
+    s.async = true
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`
+    document.head.appendChild(s)
+  }
+
+  function grant() {
+    window.gtag('consent', 'update', { analytics_storage: 'granted' })
+    loadGtm()
+  }
+
+  // Remove Google Analytics cookies on every domain level they may have been set on.
+  function clearAnalyticsCookies() {
+    const parts = location.hostname.split('.')
+    document.cookie.split(';').forEach((pair) => {
+      const name = pair.split('=')[0].trim()
+      if (!/^_(?:ga|gid)/.test(name)) {
+        return
+      }
+      document.cookie = `${name}=; Max-Age=0; path=/`
+      for (let i = 0; i < parts.length - 1; i++) {
+        document.cookie = `${name}=; Max-Age=0; path=/; domain=.${parts.slice(i).join('.')}`
+      }
+    })
+  }
+
+  window.lhConsent = {
+    get: read,
+    save(analytics) {
+      const choice = {
+        version: consentVersion,
+        analytics: !!analytics,
+        date: new Date().toISOString(),
+      }
+      storage((store) => store.setItem(KEY, JSON.stringify(choice)))
+      if (choice.analytics) {
+        grant()
+        return
+      }
+      window.gtag('consent', 'update', { analytics_storage: 'denied' })
+      clearAnalyticsCookies()
+      // A loaded GTM container cannot be unloaded: reload so it stops running.
+      if (loaded) {
+        location.reload()
+      }
+    },
+  }
+
+  const stored = read()
+  if (stored && stored.analytics) {
+    grant()
+  }
+</script>

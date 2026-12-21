@@ -2,6 +2,7 @@
 import { business, copy } from '../data/home'
 import OpeningHours from './OpeningHours.astro'
 import Arrow from './Arrow.astro'
+import { analyticsEnabled } from '../data/analytics'
 ---
 
 <footer class="footer" id="praktisch">
@@ -24,6 +25,15 @@ import Arrow from './Arrow.astro'
   </div>
   <div class="container payment-note">{copy.payment.map((line) => <p>{line}</p>)}</div>
   <div class="container footer-bottom">
-    <span>Copyright © {new Date().getFullYear()} | het Landerhuys</span><span>{business.vat}</span>
+    <span>Copyright © {new Date().getFullYear()} | het Landerhuys</span>
+    <span class="footer-legal"
+      ><a href="/privacy">Privacy & cookies</a>{
+        analyticsEnabled && (
+          <button type="button" data-cookie-settings>
+            Cookie-instellingen
+          </button>
+        )
+      }</span
+    ><span>{business.vat}</span>
   </div>
 </footer>
