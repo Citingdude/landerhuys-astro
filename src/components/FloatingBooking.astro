@@ -1,0 +1,25 @@
+---
+import { booking } from '../data/pages'
+---
+
+{/* The Easybooker script appends a fixed "book a table" button to the body. */}
+<script
+  is:inline
+  async
+  src={booking.scriptUrl}
+  data-business-id={booking.businessId}
+  data-widget-type="widget"
+  data-base-url={booking.baseUrl}
+  data-widget-lang="nl"
+  data-tracking-disabled="true"></script>
+
+{/* Global because Easybooker creates the container itself, so Astro cannot scope it. */}
+<style is:global>
+  /* Keep the widget off the cookie banner buttons and the last line of the footer. */
+  body:has(#cookie-banner:not([hidden])) > [id^='easybooker-widget-container-'] {
+    visibility: hidden;
+  }
+  body:has(> [id^='easybooker-widget-container-']) > footer {
+    padding-bottom: 84px;
+  }
+</style>

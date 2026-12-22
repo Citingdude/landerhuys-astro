@@ -5,6 +5,7 @@ import { indexable as siteIndexable } from '../data/seo'
 import { analyticsEnabled } from '../data/analytics'
 import ConsentHead from '../components/ConsentHead.astro'
 import CookieBanner from '../components/CookieBanner.astro'
+import FloatingBooking from '../components/FloatingBooking.astro'
 interface Props {
   title?: string
   description?: string
@@ -105,5 +106,7 @@ const structuredData = {
   <body>
     <slot />
     {analyticsEnabled && <CookieBanner />}
+    {/* The reservation page already embeds the inline form. */}
+    {pathname !== links.reservation && <FloatingBooking />}
   </body>
 </html>

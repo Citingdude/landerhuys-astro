@@ -92,9 +92,11 @@ The vacancies page has no application form, file upload, or submission backend.
 
 ## Reservations and gift vouchers
 
-The reservation page embeds the official Easybooker inline widget for business `783`. Its public configuration is in `src/data/pages.ts`; the widget is loaded only on `/contact`, with optional host-page tracking disabled. A telephone link and a direct reservation link remain available if the widget cannot load.
+The reservation page embeds the official Easybooker inline widget for business `783`. Its public configuration is in `src/data/pages.ts`; the inline form is loaded only on `/contact`. All other pages load Easybooker's floating booking button instead. Both have optional host-page tracking disabled. A telephone link and a direct reservation link remain available if the widget cannot load.
 
-The gift-voucher page links to the restaurant's hosted Easybooker shop at `https://giftcards.easybooker.be/783`. Voucher purchases and payments take place on Easybooker. No credentials, server, or local checkout are needed.
+The gift-voucher page links to the restaurant's hosted Easybooker shop at `https://giftcards.easybooker.be/landerhuys/783`. Voucher purchases and payments take place on Easybooker. No credentials, server, or local checkout are needed.
+
+The homepage embeds the Easybooker review widget; its URL and heading are in `src/data/pages.ts`.
 
 ## Configuration
 

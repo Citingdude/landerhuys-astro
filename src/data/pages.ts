@@ -36,3 +36,9 @@ export const booking = {
   scriptUrl: 'https://formv2.easybooker.be/widget.js',
   directUrl: 'https://formv2.easybooker.be/booking_widget_form.php?business_id=783&type=inline&frametype=normal&lang=nl',
 }
+
+export const reviews = {
+  heading: 'Wat onze gasten zeggen',
+  intro: 'Lees de beoordelingen van gasten die via Easybooker bij ons reserveerden.',
+  widgetUrl: 'https://rating.easybooker.be/widget/review_widget/land415e49',
+}
