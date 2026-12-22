@@ -260,14 +260,6 @@
   }
 }
 
-/* Easybooker's floating widget: keep it off the cookie banner buttons and the last line of the footer. */
-body:has(#cookie-banner:not([hidden])) > [id^='easybooker-widget-container-'] {
-  visibility: hidden;
-}
-body:has(> [id^='easybooker-widget-container-']) > footer {
-  padding-bottom: 84px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
