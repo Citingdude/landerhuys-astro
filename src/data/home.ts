@@ -4,6 +4,7 @@ import gift from '../assets/cadeaubon.png'
 import shellfish from '../assets/fresh-quahogs-chatham-cape-cod.jpg'
 import herbs from '../assets/Lander_kopbanner reserveren 2.jpg'
 import garden from '../assets/landerhuys-garden.jpg'
+import dinnerDance from '../assets/Landerhuys_dinner_dance_feb_27.jpg'
 import breakfastFish from '../assets/Landerhuys_ontbijt_visdag.jpg'
 import suggestions from '../assets/Landerhuys_suggesties oktober 26.jpg'
 
@@ -61,6 +62,26 @@ export const photography = {
   gift,
 }
 export const promotions = [
+  {
+    id: 'dinner-dance',
+    image: dinnerDance,
+    original: '/promotions/dinner-dance-februari-2027.jpg',
+    title: 'Dinner & Dance met Gary Gielen & Friends',
+    alt: 'Dinner & Dance op zaterdag 6 februari 2027 met Gary Gielen & Friends. De volledige inhoud staat ook onder de afbeelding.',
+    transcript: [
+      'Het Landerhuys',
+      'We\'re back!',
+      'Dinner & Dance',
+      'Zaterdag 6 februari 2027',
+      'Gary Gielen & Friends',
+      'with special guest',
+      'Buffet & live entertainment',
+      '€49 p.p. | excl. dranken',
+      'Reserveren: 011 28 31 00',
+      'info@landerhuys.be',
+      'Kampweg 65 | 3582 Stal-Koersel',
+    ],
+  },
   {
     id: 'suggesties',
     image: suggestions,
