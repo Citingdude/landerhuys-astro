@@ -7,38 +7,48 @@ import Arrow from '../components/Arrow.astro'
 import { links, photography, promotions } from '../data/home'
 import { pageCopy } from '../data/pages'
 const page = pageCopy.specials
+const featureSection =
+  'page-container grid grid-cols-1 items-center gap-9 py-14 md:grid-cols-2 md:gap-10 md:py-22 lg:gap-22'
+const featureHeading = 'mt-5 mb-7'
 ---
 
 <PageLayout title={page.title} description={page.description}>
   <PageHero title={page.title} />
-  <section class="container feature-section" aria-labelledby="breakfast-heading" id="ontbijt">
-    <div class="feature-copy">
+  <section class={featureSection} aria-labelledby="breakfast-heading" id="ontbijt">
+    <div>
       <span class="eyebrow">Elke zondag</span>
-      <h2 id="breakfast-heading">{page.breakfastHeading}</h2>
-      <p class="feature-schedule">{page.breakfastHours}</p>
-      <p>{page.breakfast}</p>
-      <a href={links.reservation} class="button">Een tafel reserveren<Arrow /></a>
+      <h2 id="breakfast-heading" class={featureHeading}>{page.breakfastHeading}</h2>
+      <p class="mb-6 font-medium">{page.breakfastHours}</p>
+      <p class="text-muted">{page.breakfast}</p>
+      <a href={links.reservation} class="button mt-7.5">Een tafel reserveren<Arrow /></a>
     </div>
-    <div class="feature-image">
-      <Photography src={photography.breakfast} alt="Croissants, ontbijtgranen en vers fruit" eager />
+    <div class="aspect-square *:size-full">
+      <Photography
+        class="size-full object-cover"
+        src={photography.breakfast}
+        alt="Croissants, ontbijtgranen en vers fruit"
+        eager
+      />
     </div>
   </section>
-  <section class="specials-promotions" aria-labelledby="suggestions-heading">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">Het Landerhuys</span><h2 id="suggestions-heading">Suggesties</h2>
+  <section class="bg-sand py-14 md:py-22" aria-labelledby="suggestions-heading">
+    <div class="page-container">
+      <div class="mb-7.5 md:mb-10.5">
+        <span class="eyebrow">Het Landerhuys</span><h2 id="suggestions-heading" class="mt-4">Suggesties</h2>
       </div>
-      <div class="promotions-grid">{promotions.map((promotion) => <Promotion promotion={promotion} />)}</div>
+      <div class="grid grid-cols-1 gap-10.5 md:grid-cols-2 md:gap-12">
+        {promotions.map((promotion) => <Promotion promotion={promotion} />)}
+      </div>
     </div>
   </section>
-  <section class="container feature-section" aria-labelledby="special-gift-heading">
-    <div class="feature-copy">
-      <span class="eyebrow">Cadeaubon</span><h2 id="special-gift-heading">{page.giftHeading}</h2>
-      <p>{page.gift}</p><p>{page.giftCollection}</p>
-      <a href={links.gift} class="text-link">Onze cadeaubonnen<Arrow /></a>
+  <section class={featureSection} aria-labelledby="special-gift-heading">
+    <div>
+      <span class="eyebrow">Cadeaubon</span><h2 id="special-gift-heading" class={featureHeading}>{page.giftHeading}</h2>
+      <p class="text-muted">{page.gift}</p><p class="text-muted">{page.giftCollection}</p>
+      <a href={links.gift} class="text-link mt-7.5">Onze cadeaubonnen<Arrow /></a>
     </div>
-    <div class="feature-image feature-image-contain">
-      <Photography src={photography.gift} alt="De cadeaubonnen van Het Landerhuys" />
+    <div class="aspect-square bg-white p-6 *:size-full">
+      <Photography class="size-full object-contain" src={photography.gift} alt="De cadeaubonnen van Het Landerhuys" />
     </div>
   </section>
 </PageLayout>

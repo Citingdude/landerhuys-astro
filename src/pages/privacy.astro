@@ -1,0 +1,113 @@
+---
+import PageHero from '../components/PageHero.astro'
+import PageLayout from '../layouts/PageLayout.astro'
+import { analyticsEnabled } from '../data/analytics'
+import { business } from '../data/home'
+
+const updated = '21 december 2026'
+---
+
+<PageLayout
+  title="Privacy & cookies"
+  description="Hoe Het Landerhuys omgaat met uw persoonsgegevens en welke cookies onze website gebruikt."
+>
+  <PageHero title="Privacy & cookies" intro={`Laatst bijgewerkt op ${updated}.`} />
+  <section class="page-container legal-content">
+    <h2>Wie zijn wij?</h2>
+    <p>
+      {business.name}, {business.street}, {business.locality}, ondernemingsnummer {business.vat}, is verantwoordelijk
+      voor de verwerking van uw persoonsgegevens via deze website. Vragen over privacy kunt u sturen naar <a
+        href={`mailto:${business.email}`}>{business.email}</a
+      >.
+    </p>
+
+    <h2>Welke gegevens verwerken wij?</h2>
+    <ul>
+      <li>
+        <strong>Reservaties.</strong> Als u online reserveert, verwerken wij via ons reservatiesysteem Easybooker uw naam,
+        contactgegevens, het aantal personen en eventuele opmerkingen. We gebruiken die alleen om uw reservatie te beheren
+        (uitvoering van een overeenkomst).
+      </li>
+      <li>
+        <strong>Contact en sollicitaties.</strong> Als u ons mailt of belt, gebruiken we uw gegevens alleen om uw vraag of
+        sollicitatie te behandelen. We bewaren ze niet langer dan daarvoor nodig is.
+      </li>
+      <li>
+        <strong>Websitebezoek.</strong> Alleen als u analytische cookies accepteert, meten we met Google Analytics hoe bezoekers
+        onze website gebruiken: welke pagina's bekeken worden, hoe u op de site kwam, uw type toestel en uw ongeveer bepaalde
+        locatie. We gebruiken die gegevens niet voor advertenties en delen ze niet voor reclamedoeleinden.
+      </li>
+    </ul>
+
+    <h2>Cookies</h2>
+    <p>
+      Wij plaatsen analytische cookies alleen met uw voorafgaande toestemming. Uw keuze geldt zes maanden; daarna vragen
+      we ze opnieuw.
+      {
+        analyticsEnabled && (
+          <>
+            {' '}
+            U kunt uw keuze altijd wijzigen of intrekken:{' '}
+            <button type="button" data-cookie-settings>
+              cookie-instellingen openen
+            </button>
+            .
+          </>
+        )
+      }
+    </p>
+    <div class="my-6 overflow-x-auto">
+      <table>
+        <thead>
+          <tr
+            ><th scope="col">Naam</th><th scope="col">Doel</th><th scope="col">Bewaartermijn</th><th scope="col"
+              >Toestemming</th
+            ></tr
+          >
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>lh-consent</code> (lokale opslag)</td>
+            <td>Onthoudt uw cookiekeuze</td>
+            <td>6 maanden</td>
+            <td>Niet nodig (strikt noodzakelijk)</td>
+          </tr>
+          <tr>
+            <td><code>_ga</code>, <code>_ga_*</code> (Google)</td>
+            <td>Google Analytics: bezoekers onderscheiden en bezoeken meten</td>
+            <td>Maximaal 2 jaar</td>
+            <td>Ja</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Google Analytics wordt geleverd door Google Ireland Ltd. Gegevens kunnen worden doorgegeven aan Google LLC in de
+      Verenigde Staten. Google is gecertificeerd onder het EU-VS Data Privacy Framework. De verzamelde gegevens worden
+      maximaal 14 maanden bewaard.
+    </p>
+
+    <h2>Inhoud van derden</h2>
+    <p>
+      Onze website toont een kaart van Google Maps en het reservatieformulier van Easybooker. Die worden rechtstreeks
+      door die diensten geladen, die daarbij uw IP-adres verwerken en eigen cookies kunnen plaatsen. Meer info vindt u
+      in het privacybeleid van <a href="https://policies.google.com/privacy?hl=nl">Google</a> en <a
+        href="https://www.easybooker.be">Easybooker</a
+      >.
+    </p>
+
+    <h2>Uw rechten</h2>
+    <p>
+      U hebt het recht om uw gegevens in te zien, te laten verbeteren of wissen, de verwerking te beperken, er bezwaar
+      tegen te maken en uw gegevens over te dragen. Een gegeven toestemming kunt u altijd intrekken. Stuur uw vraag naar <a
+        href={`mailto:${business.email}`}>{business.email}</a
+      >; we antwoorden binnen een maand.
+    </p>
+    <p>
+      Bent u niet tevreden over hoe wij met uw gegevens omgaan, dan kunt u een klacht indienen bij de
+      Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel, <a
+        href="https://www.gegevensbeschermingsautoriteit.be">www.gegevensbeschermingsautoriteit.be</a
+      >.
+    </p>
+  </section>
+</PageLayout>

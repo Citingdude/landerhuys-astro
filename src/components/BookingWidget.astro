@@ -4,11 +4,19 @@ import { booking, pageCopy } from '../data/pages'
 import Arrow from './Arrow.astro'
 ---
 
-<section class="booking-panel" aria-labelledby="booking-heading">
+<section
+  class="border border-line bg-white px-4 py-7 md:col-start-2 md:px-7 md:py-10"
+  aria-labelledby="booking-heading"
+>
   <span class="eyebrow">Het Landerhuys</span>
-  <h2 id="booking-heading">{pageCopy.reservation.bookingHeading}</h2>
-  <p class="booking-phone">U kunt ook telefonisch reserveren: <a href={business.phoneHref}>{business.telephone}</a>.</p>
-  <div class="booking-widget" id="easybooker-inlineform"></div>
+  <h2 id="booking-heading" class="mt-4 mb-6 text-[clamp(36px,3.8vw,52px)]">{pageCopy.reservation.bookingHeading}</h2>
+  <p class="mb-7.5 text-sm">
+    U kunt ook telefonisch reserveren: <a
+      class="underline decoration-rose-deep underline-offset-3"
+      href={business.phoneHref}>{business.telephone}</a
+    >.
+  </p>
+  <div class="min-h-[500px]" id="easybooker-inlineform"></div>
   <script
     is:inline
     src={booking.scriptUrl}
@@ -19,10 +27,10 @@ import Arrow from './Arrow.astro'
     data-widget-lang="nl"
     data-tracking-disabled="true"></script>
   <noscript><p>Voor het online reserveren is JavaScript nodig. U kunt ook telefonisch reserveren.</p></noscript>
-  <div class="booking-fallback">
+  <div class="mt-7.5 border-t border-line pt-6 text-sm">
     <p>{pageCopy.reservation.phoneFallback}</p>
     <a href={business.phoneHref} class="text-link">{business.telephone}<Arrow /></a>
-    <a href={booking.directUrl} class="booking-direct"
+    <a href={booking.directUrl} class="mt-5 block underline decoration-rose-deep underline-offset-4"
       >Open het reservatievenster apart <span aria-hidden="true">↗</span></a
     >
   </div>

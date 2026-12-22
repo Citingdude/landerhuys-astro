@@ -1,0 +1,88 @@
+---
+// Not a modal and not a cookie wall: the page stays usable while the banner is open.
+// "Weigeren" and "Accepteren" are equally prominent, as the Belgian DPA requires.
+---
+
+<div
+  class="fixed inset-x-3 bottom-3 z-60 mx-auto flex max-w-[860px] flex-col items-stretch gap-5 border border-line bg-ivory p-5 shadow-[0_18px_50px_#30383c2e] md:inset-x-6 md:bottom-6 md:flex-row md:items-center md:gap-8 md:px-7 md:py-6"
+  id="cookie-banner"
+  role="dialog"
+  aria-labelledby="cookie-banner-title"
+  aria-describedby="cookie-banner-text"
+  hidden
+>
+  <div class="text-sm leading-[1.7]">
+    <p class="mb-2 font-serif text-[28px] leading-[1.1]" id="cookie-banner-title">Cookies</p>
+    <p id="cookie-banner-text">
+      Mogen wij analytische cookies (Google Analytics) gebruiken om te meten hoe bezoekers onze website gebruiken?
+      Zonder uw toestemming plaatsen we ze niet. U kunt uw keuze altijd wijzigen via "Cookie-instellingen" onderaan elke
+      pagina. <a class="underline underline-offset-3" href="/privacy">Meer info</a>
+    </p>
+    <p class="text-muted" data-consent-status hidden></p>
+  </div>
+  <div class="flex shrink-0 gap-3">
+    <button
+      type="button"
+      class="button flex-1 cursor-pointer justify-center md:min-w-[132px] md:flex-none"
+      data-consent="deny">Weigeren</button
+    >
+    <button
+      type="button"
+      class="button flex-1 cursor-pointer justify-center md:min-w-[132px] md:flex-none"
+      data-consent="accept">Accepteren</button
+    >
+  </div>
+</div>
+
+<script>
+  interface ConsentChoice {
+    analytics: boolean
+    date: string
+  }
+  interface ConsentApi {
+    get: () => ConsentChoice | null
+    save: (analytics: boolean) => void
+  }
+
+  const consent = (window as Window & { lhConsent?: ConsentApi }).lhConsent
+  const banner = document.getElementById('cookie-banner')
+  const status = banner?.querySelector<HTMLElement>('[data-consent-status]')
+
+  function open(focus: boolean) {
+    if (!banner || !consent) {
+      return
+    }
+    const current = consent.get()
+    if (status) {
+      status.hidden = !current
+      if (current) {
+        status.textContent = `Uw huidige keuze: analytische cookies ${current.analytics ? 'geaccepteerd' : 'geweigerd'}.`
+      }
+    }
+    banner.hidden = false
+    if (focus) {
+      banner.querySelector<HTMLButtonElement>('[data-consent]')?.focus()
+    }
+  }
+
+  if (banner && consent) {
+    if (!consent.get()) {
+      open(false)
+    }
+
+    banner.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-consent]')
+      if (!button) {
+        return
+      }
+      banner.hidden = true
+      consent.save(button.dataset.consent === 'accept')
+    })
+
+    document.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('[data-cookie-settings]')) {
+        open(true)
+      }
+    })
+  }
+</script>

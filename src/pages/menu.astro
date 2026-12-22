@@ -15,20 +15,29 @@ const page = pageCopy.gift
     alt="Cadeaubonnen van Het Landerhuys"
     contain
   >
-    <p class="gift-collection">{pageCopy.specials.giftCollection}</p>
+    <p class="mt-5 mb-7">{pageCopy.specials.giftCollection}</p>
     <a class="button" href={links.giftShop}>{page.shopLabel}<Arrow /></a>
-    <p class="shop-caption">U bestelt uw cadeaubon via Easybooker.</p>
+    <p class="mt-4.5 text-sm text-muted">U bestelt uw cadeaubon via Easybooker.</p>
   </PageHero>
-  <section class="container gift-contact" aria-labelledby="gift-contact-heading">
+  <section
+    class="page-container grid grid-cols-1 gap-9 py-14 md:grid-cols-2 md:gap-22 md:pt-18 md:pb-22"
+    aria-labelledby="gift-contact-heading"
+  >
     <div>
-      <span class="eyebrow">Het Landerhuys</span><h2 id="gift-contact-heading">Onze cadeaubonnen</h2><p>
+      <span class="eyebrow">Het Landerhuys</span><h2 id="gift-contact-heading" class="mt-5 mb-7 text-[48px]">
+        Onze cadeaubonnen
+      </h2><p>
         {pageCopy.specials.giftCollection}
       </p>
     </div>
-    <div class="gift-contact-details">
-      <address>{business.street}<br />{business.locality}</address><a class="text-link" href={business.phoneHref}
-        >{business.telephone}<Arrow /></a
-      ><a class="contact-email" href={`mailto:${business.email}`}>{business.email}</a>
+    <div class="border-t border-line pt-7 md:border-t-0 md:border-l md:pt-0 md:pl-12">
+      <address class="not-italic">{business.street}<br />{business.locality}</address><a
+        class="text-link"
+        href={business.phoneHref}>{business.telephone}<Arrow /></a
+      ><a
+        class="mt-6 block w-fit underline decoration-rose-deep underline-offset-5 wrap-anywhere"
+        href={`mailto:${business.email}`}>{business.email}</a
+      >
     </div>
   </section>
 </PageLayout>
