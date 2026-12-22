@@ -1,0 +1,14 @@
+---
+import { booking } from '../data/pages'
+---
+
+{/* The Easybooker script appends a fixed "book a table" button to the body. */}
+<script
+  is:inline
+  async
+  src={booking.scriptUrl}
+  data-business-id={booking.businessId}
+  data-widget-type="widget"
+  data-base-url={booking.baseUrl}
+  data-widget-lang="nl"
+  data-tracking-disabled="true"></script>
