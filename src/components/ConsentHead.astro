@@ -1,14 +1,16 @@
 ---
-import { consentMaxAgeDays, consentVersion, gtmId } from '../data/analytics'
+import { consentMaxAgeDays, consentVersion, gaMeasurementId, gtmId } from '../data/analytics'
 ---
 
 <!--
   Google Consent Mode v2, basic mode: every storage type is denied by default and
-  Google Tag Manager is not loaded at all until the visitor accepts analytics cookies.
+  Google Tag Manager is not loaded at all until the visitor accepts analytics or marketing cookies.
+  Analytics maps to analytics_storage, marketing to ad_storage (required by the Meta Pixel tag in GTM).
+  ad_user_data and ad_personalization stay denied: we do not use Google Ads.
   The choice is kept in localStorage (strictly necessary, needs no consent).
   window.lhConsent is used by the cookie banner and the "Cookie-instellingen" links.
 -->
-<script is:inline define:vars={{ gtmId, consentVersion, consentMaxAgeDays }}>
+<script is:inline define:vars={{ gtmId, gaMeasurementId, consentVersion, consentMaxAgeDays }}>
   const KEY = 'lh-consent'
   const MAX_AGE = consentMaxAgeDays * 864e5
   window.dataLayer = window.dataLayer || []
@@ -62,17 +64,25 @@ import { consentMaxAgeDays, consentVersion, gtmId } from '../data/analytics'
     document.head.appendChild(s)
   }
 
-  function grant() {
-    window.gtag('consent', 'update', { analytics_storage: 'granted' })
+  function apply(choice) {
+    if (!choice.analytics && !choice.marketing) {
+      return
+    }
+    // Without this, Google Analytics still sends cookieless pings when only marketing is accepted.
+    window[`ga-disable-${gaMeasurementId}`] = !choice.analytics
+    window.gtag('consent', 'update', {
+      analytics_storage: choice.analytics ? 'granted' : 'denied',
+      ad_storage: choice.marketing ? 'granted' : 'denied',
+    })
     loadGtm()
   }
 
-  // Remove Google Analytics cookies on every domain level they may have been set on.
-  function clearAnalyticsCookies() {
+  // Remove matching cookies on every domain level they may have been set on.
+  function clearCookies(pattern) {
     const parts = location.hostname.split('.')
     document.cookie.split(';').forEach((pair) => {
       const name = pair.split('=')[0].trim()
-      if (!/^_(?:ga|gid)/.test(name)) {
+      if (!pattern.test(name)) {
         return
       }
       document.cookie = `${name}=; Max-Age=0; path=/`
@@ -84,28 +94,34 @@ import { consentMaxAgeDays, consentVersion, gtmId } from '../data/analytics'
 
   window.lhConsent = {
     get: read,
-    save(analytics) {
+    save({ analytics, marketing }) {
+      const previous = read()
       const choice = {
         version: consentVersion,
         analytics: !!analytics,
+        marketing: !!marketing,
         date: new Date().toISOString(),
       }
       storage((store) => store.setItem(KEY, JSON.stringify(choice)))
-      if (choice.analytics) {
-        grant()
+      if (!choice.analytics) {
+        clearCookies(/^_(?:ga|gid)/)
+      }
+      if (!choice.marketing) {
+        clearCookies(/^_fb[cp]$/)
+      }
+      if (!loaded) {
+        apply(choice)
         return
       }
-      window.gtag('consent', 'update', { analytics_storage: 'denied' })
-      clearAnalyticsCookies()
-      // A loaded GTM container cannot be unloaded: reload so it stops running.
-      if (loaded) {
+      // A loaded container cannot be unloaded, and tags blocked at page load do not fire again: start over.
+      if (!previous || previous.analytics !== choice.analytics || previous.marketing !== choice.marketing) {
         location.reload()
       }
     },
   }
 
   const stored = read()
-  if (stored && stored.analytics) {
-    grant()
+  if (stored) {
+    apply(stored)
   }
 </script>

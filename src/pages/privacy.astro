@@ -4,7 +4,7 @@ import PageLayout from '../layouts/PageLayout.astro'
 import { analyticsEnabled } from '../data/analytics'
 import { business } from '../data/home'
 
-const updated = '21 december 2026'
+const updated = '23 december 2026'
 ---
 
 <PageLayout
@@ -35,14 +35,20 @@ const updated = '21 december 2026'
       <li>
         <strong>Websitebezoek.</strong> Alleen als u analytische cookies accepteert, meten we met Google Analytics hoe bezoekers
         onze website gebruiken: welke pagina's bekeken worden, hoe u op de site kwam, uw type toestel en uw ongeveer bepaalde
-        locatie. We gebruiken die gegevens niet voor advertenties en delen ze niet voor reclamedoeleinden.
+        locatie. We gebruiken die gegevens niet voor advertenties.
+      </li>
+      <li>
+        <strong>Advertenties.</strong> Alleen als u marketingcookies accepteert, gebruiken we de Meta Pixel om te meten of
+        onze advertenties op Facebook en Instagram werken en om ze op uw interesses af te stemmen. Meta ontvangt dan onder
+        meer uw IP-adres, gegevens over uw browser, de pagina's die u bekijkt en of u een reservatie maakt. Meta kan die gegevens
+        aan uw Facebook- of Instagram-account koppelen.
       </li>
     </ul>
 
     <h2>Cookies</h2>
     <p>
-      Wij plaatsen analytische cookies alleen met uw voorafgaande toestemming. Uw keuze geldt zes maanden; daarna vragen
-      we ze opnieuw.
+      Wij plaatsen analytische en marketingcookies alleen met uw voorafgaande toestemming. Uw keuze geldt zes maanden;
+      daarna vragen we ze opnieuw.
       {
         analyticsEnabled && (
           <>
@@ -76,7 +82,13 @@ const updated = '21 december 2026'
             <td><code>_ga</code>, <code>_ga_*</code> (Google)</td>
             <td>Google Analytics: bezoekers onderscheiden en bezoeken meten</td>
             <td>Maximaal 2 jaar</td>
-            <td>Ja</td>
+            <td>Ja (analytisch)</td>
+          </tr>
+          <tr>
+            <td><code>_fbp</code>, <code>_fbc</code> (Meta)</td>
+            <td>Meta Pixel: advertenties meten en afstemmen</td>
+            <td>90 dagen</td>
+            <td>Ja (marketing)</td>
           </tr>
         </tbody>
       </table>
@@ -85,6 +97,13 @@ const updated = '21 december 2026'
       Google Analytics wordt geleverd door Google Ireland Ltd. Gegevens kunnen worden doorgegeven aan Google LLC in de
       Verenigde Staten. Google is gecertificeerd onder het EU-VS Data Privacy Framework. De verzamelde gegevens worden
       maximaal 14 maanden bewaard.
+    </p>
+    <p>
+      De Meta Pixel wordt geleverd door Meta Platforms Ireland Ltd. Voor het verzamelen en doorsturen van deze gegevens
+      zijn wij samen met Meta verantwoordelijk. Gegevens kunnen worden doorgegeven aan Meta Platforms, Inc. in de
+      Verenigde Staten, dat gecertificeerd is onder het EU-VS Data Privacy Framework. Meer info vindt u in het <a
+        href="https://www.facebook.com/privacy/policy/">privacybeleid van Meta</a
+      >.
     </p>
 
     <h2>Inhoud van derden</h2>
