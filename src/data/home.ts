@@ -5,7 +5,7 @@ import shellfish from '../assets/fresh-quahogs-chatham-cape-cod.jpg'
 import herbs from '../assets/Lander_kopbanner reserveren 2.jpg'
 import garden from '../assets/landerhuys-garden.jpg'
 import dinnerDance from '../assets/Landerhuys_dinner_dance_feb_27.jpg'
-import breakfastFish from '../assets/Landerhuys_ontbijt_visdag.jpg'
+import breakfastFish from '../assets/Landerhuys_ontbijt_visdag.png'
 import suggestions from '../assets/Landerhuys_suggesties oktober 26.jpg'
 
 export interface Destination { label: string, href: string }
@@ -107,18 +107,21 @@ export const promotions = [
   {
     id: 'ontbijt-visdag',
     image: breakfastFish,
-    original: '/promotions/ontbijt-visdag.jpg',
+    original: '/promotions/ontbijt-visdag.png',
     title: 'Ontbijtbuffet Royal in Het Landerhuys',
     alt: 'Elke zondag ontbijtbuffet Royal en vrijdag visdag. De volledige inhoud staat ook onder de afbeelding.',
     transcript: [
-      'creatieve koppen in Het Landerhuys',
-      'Elke zondag',
-      'ontbijtbuffet Royal',
-      'Reservatie gewenst',
-      'Vanaf 8u30 tot 11u30',
-      'Vrijdag is visdag',
+      'Elke zondag Ontbijtbuffet Royal',
+      '€27.50 pp',
+      'INCL glaasje bubbels, warme dranken, water en vers fruitsap',
+      '8:30 - 11:00',
+      'Reserveren is verplicht',
+      'Vrijdag visdag',
       'Vismenu | €26.90',
+      'Soep - hoofdgerecht vis - dessert',
       'Visschotel | €22.90',
+      'Enkel hoofdgerecht',
+      '+32 11 28 31 00 | www.Landerhuys.be',
     ],
   },
 ]

@@ -9,7 +9,7 @@ export const pageCopy = {
     title: 'Specials',
     description: 'Ontdek de suggesties, het Ontbijtbuffet Royal en de cadeaubonnen van Het Landerhuys.',
     breakfastHeading: 'Ontbijtbuffet Royal',
-    breakfastHours: 'Elke zondag - 8u30 tot 11u30 - reservatie gewenst',
+    breakfastHours: 'Elke zondag - 8u30 tot 11u00 - reserveren verplicht',
     breakfast: 'Elke zondagochtend verwelkomen wij u graag voor een heerlijk ontbijtbuffet royal met verse producten. Geniet van onze versgebakken broodjes en start uw dag goed bij ons restaurant. Laat u verwennen met een ontbijt vol smaak en gezelligheid!',
     giftHeading: 'Cadeau nodig',
     gift: 'Geef een cadeaubon voor een fijne ervaring en laat je dierbaren genieten van heerlijke gerechten en een gastvrije sfeer.',
